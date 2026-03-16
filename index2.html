@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento de Consulta</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+<section class="hero">
+
+<div class="hero-container">
+
+<div class="hero-content">
+
+<h1>Agendar Consulta</h1>
+<p>Preencha as informações para marcar sua consulta</p>
+
+<form class="consulta">
+
+<input type="text" placeholder="Nome completo" required>
+<input type="email" placeholder="Email" required>
+<input type="tel" placeholder="Telefone" required>
+
+<!-- REGIÃO -->
+<select id="regiao" onchange="mostrarBairros()">
+<option value="">Escolha a região</option>
+<option value="sabara">Sabará</option>
+<option value="bh">Belo Horizonte</option>
+<option value="contagem">Contagem</option>
+<option value="betim">Betim</option>
+<option value="ibirite">Ibirité</option>
+</select>
+
+<!-- BAIRRO -->
+<select id="bairro" style="display:none;">
+<option value="">Escolha o bairro</option>
+</select>
+
+<select required>
+<option value="">Escolha o tipo de consulta</option>
+<option>Aferição de pressão</option>
+<option>Glicemia</option>
+<option>Vacinação</option>
+<option>Orientação nutricional</option>
+<option>Palestras</option>
+</select>
+
+<input type="date" required>
+<input type="time" required>
+
+<button type="submit">Confirmar Consulta</button>
+
+</form>
+
+<a href="index.html">
+<button style="margin-top:10px;">Voltar</button>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function mostrarBairros(){
+  let regiao = document.getElementById("regiao").value
+  let bairro = document.getElementById("bairro")
+
+  bairro.style.display = "block"
+
+  if(regiao === "sabara"){
+    bairro.innerHTML = `
+    <option value="">Escolha o bairro</option>
+    <option>Roça Grande</option>
+    <option>Nações Unidas</option>
+    <option>Barreiro</option>
+    `
+  }
+
+  if(regiao === "bh"){
+    bairro.innerHTML = `
+    <option value="">Escolha o bairro</option>
+    <option>Vila São Francisco</option>
+    <option>Santa Efigênia</option>
+    <option>Barreiro de Baixo</option>
+    `
+  }
+
+  if(regiao === "contagem"){
+    bairro.innerHTML = `
+    <option value="">Escolha o bairro</option>
+    <option>Vila São Paulo</option>
+    <option>Industrial</option>
+    <option>Cabral</option>
+    `
+  }
+
+  if(regiao === "betim"){
+    bairro.innerHTML = `
+    <option value="">Escolha o bairro</option>
+    <option>Alterosas</option>
+    <option>Petrolândia</option>
+    <option>Vila São José</option>
+    `
+  }
+
+  if(regiao === "ibirite"){
+    bairro.innerHTML = `
+    <option value="">Escolha o bairro</option>
+    <option>Vila Ipiranga</option>
+    <option>Castelo</option>
+    <option>Jardim das Oliveiras</option>
+    `
+  }
+}
+
+</script>
+
+</body>
+</html>
